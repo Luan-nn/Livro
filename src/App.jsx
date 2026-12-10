@@ -9,8 +9,8 @@ import PersonalizarDois from './pages/PersonalizarDois.jsx';
 import Conquistas from './pages/Conquistas.jsx';
 import Comunidade from './pages/Comunidade.jsx';
 import Progresso from './pages/Progresso.jsx';
+import Configuracoes from './pages/Configuracoes.jsx';
 
-// Dicionário global de textos fixos do site (Header e Footer)
 const textosGlobais = {
   'Português': { inicio: 'Início', sobre: 'Sobre', funcionamento: 'Como Funciona', selo: 'Plataforma 100% Gratuita e Sem Anúncios', f1: 'Metas Personalizadas', f2: 'Estante Organizada', f3: 'Estatísticas Claras' },
   'Inglês': { inicio: 'Home', sobre: 'About', funcionamento: 'How It Works', selo: '100% Free Platform & Ad-Free', f1: 'Custom Goals', f2: 'Organized Bookshelf', f3: 'Clear Statistics' },
@@ -18,15 +18,13 @@ const textosGlobais = {
 };
 
 export default function App() {
-  // O site começa em Português por padrão
   const [idioma, setIdioma] = useState('Português');
   const t = textosGlobais[idioma];
 
   return (
     <Router>
       <div className="min-h-screen bg-[#F8F9FA] text-black font-sans flex flex-col justify-between antialiased">
-        {/* Passamos os textos traduzidos e o idioma ativo para os componentes */}
-        <Header t={t} />
+        <Header t={t} idioma={idioma} />
 
         <Routes>
           <Route path="/" element={<Home idioma={idioma} />} />
@@ -36,6 +34,7 @@ export default function App() {
           <Route path="/conquistas" element={<Conquistas idioma={idioma} />} />
           <Route path="/comunidade" element={<Comunidade idioma={idioma} />} />
           <Route path="/progresso" element={<Progresso idioma={idioma} />} />
+          <Route path="/configuracoes" element={<Configuracoes idioma={idioma} />} />
           <Route path="/login" element={<main className="flex-1 flex items-center justify-center text-xl font-semibold"><h2>Tela de Login</h2></main>} />
         </Routes>
 
