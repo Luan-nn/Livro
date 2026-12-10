@@ -1,35 +1,92 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-// Textos desta tela específicos para cada idioma
 const textosTela = {
-  'Português': { titulo: 'Vamos personalizar sua leitura', sub: 'Responda para recomendarmos metas e livros do seu interesse.', q1: '1. Qual gênero literário você prefere?', placeholderOutro: 'Especifique o outro gênero...', q2: '2. Qual idioma você prefere para ler?', btn: 'Próximo passo', erro: 'Por favor, selecione as opções necessárias.' },
-  'Inglês': { titulo: 'Let’s personalize your reading', sub: 'Answer to let us recommend goals and books of your interest.', q1: '1. Which literary genre do you prefer?', placeholderOutro: 'Specify the other genre...', q2: '2. Which language do you prefer to read in?', btn: 'Next step', erro: 'Please select the required options.' },
-  'Espanhol': { titulo: 'Vamos a personalizar tu lectura', sub: 'Responde para recomendarte metas y libros de tu interés.', q1: '1. ¿Qué género literario prefieres?', placeholderOutro: 'Especifica el otro género...', q2: '2. ¿Qué idioma prefieres para leer?', btn: 'Siguiente paso', erro: 'Por favor, selecciona las opciones requeridas.' }
+  'Português': {
+    passo: 'Passo 1 de 2',
+    titulo: 'Vamos personalizar sua leitura',
+    sub: 'Responda para recomendarmos metas e livros do seu interesse.',
+    q1: '1. Qual gênero literário você prefere?',
+    generos: [
+      { id: 'fantasia', label: 'Fantasia' },
+      { id: 'romance', label: 'Romance' },
+      { id: 'terror', label: 'Terror' },
+      { id: 'outro', label: 'Outro...' }
+    ],
+    placeholderOutro: 'Especifique o outro gênero...',
+    q2: '2. Qual idioma você prefere para ler?',
+    idiomasOpcoes: [
+      { valorGlobal: 'Português', label: 'Português' },
+      { valorGlobal: 'Inglês', label: 'Inglês' },
+      { valorGlobal: 'Espanhol', label: 'Espanhol' }
+    ],
+    btn: 'Próximo passo',
+    erro: 'Por favor, selecione as opções necessárias.'
+  },
+  'Inglês': {
+    passo: 'Step 1 of 2',
+    titulo: 'Let’s personalize your reading',
+    sub: 'Answer to let us recommend goals and books of your interest.',
+    q1: '1. Which literary genre do you prefer?',
+    generos: [
+      { id: 'fantasia', label: 'Fantasy' },
+      { id: 'romance', label: 'Romance' },
+      { id: 'terror', label: 'Horror' },
+      { id: 'outro', label: 'Other...' }
+    ],
+    placeholderOutro: 'Specify the other genre...',
+    q2: '2. Which language do you prefer to read in?',
+    idiomasOpcoes: [
+      { valorGlobal: 'Português', label: 'Portuguese' },
+      { valorGlobal: 'Inglês', label: 'English' },
+      { valorGlobal: 'Espanhol', label: 'Spanish' }
+    ],
+    btn: 'Next step',
+    erro: 'Please select the required options.'
+  },
+  'Espanhol': {
+    passo: 'Paso 1 de 2',
+    titulo: 'Vamos a personalizar tu lectura',
+    sub: 'Responde para recomendarte metas y libros de tu interés.',
+    q1: '1. ¿Qué género literario prefieres?',
+    generos: [
+      { id: 'fantasia', label: 'Fantasía' },
+      { id: 'romance', label: 'Romance' },
+      { id: 'terror', label: 'Terror' },
+      { id: 'outro', label: 'Otro...' }
+    ],
+    placeholderOutro: 'Especifica el otro género...',
+    q2: '2. ¿Qué idioma prefieres para leer?',
+    idiomasOpcoes: [
+      { valorGlobal: 'Português', label: 'Portugués' },
+      { valorGlobal: 'Inglês', label: 'Inglés' },
+      { valorGlobal: 'Espanhol', label: 'Español' }
+    ],
+    btn: 'Siguiente paso',
+    erro: 'Por favor, selecciona las opciones requeridas.'
+  }
 };
 
 export default function PersonalizarUm({ idiomaAtivo, setIdiomaGlobal }) {
   const navigate = useNavigate();
-  const t = textosTela[idiomaAtivo];
+  const idiomaSeguro = idiomaAtivo || 'Português';
+  const t = textosTela[idiomaSeguro];
 
   const [generosSelecionados, setGenerosSelecionados] = useState([]);
   const [generoCustomizado, setGeneroCustomizado] = useState('');
 
-  const generos = ['Fantasia', 'Romance', 'Terror', 'Outro...'];
-  const idiomas = ['Português', 'Inglês', 'Espanhol'];
-
-  const handleGeneroClick = (genero) => {
-    if (generosSelecionados.includes(genero)) {
-      setGenerosSelecionados(generosSelecionados.filter((item) => item !== genero));
+  const handleGeneroClick = (id) => {
+    if (generosSelecionados.includes(id)) {
+      setGenerosSelecionados(generosSelecionados.filter((item) => item !== id));
     } else {
-      setGenerosSelecionados([...generosSelecionados, genero]);
+      setGenerosSelecionados([...generosSelecionados, id]);
     }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     const temGenero = generosSelecionados.length > 0;
-    const outroPreenchido = !generosSelecionados.includes('Outro...') || generoCustomizado.trim() !== '';
+    const outroPreenchido = !generosSelecionados.includes('outro') || generoCustomizado.trim() !== '';
 
     if (temGenero && outroPreenchido) {
       navigate('/personalizar-2');
@@ -41,7 +98,10 @@ export default function PersonalizarUm({ idiomaAtivo, setIdiomaGlobal }) {
   return (
     <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 bg-[#F8F9FA]">
       <div className="w-full max-w-4xl flex justify-end items-center gap-2 mb-4 text-xs font-semibold text-gray-400">
-        <span>{idiomaAtivo === 'Inglês' ? 'Step 1 of 2' : 'Passo 1 de 2'}</span>
+        <span>{t.passo}</span>
+        <div className="w-16 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+          <div className="w-1/2 h-full bg-[#00C853]"></div>
+        </div>
       </div>
 
       <article className="w-full max-w-4xl bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-gray-100">
@@ -51,27 +111,25 @@ export default function PersonalizarUm({ idiomaAtivo, setIdiomaGlobal }) {
         </header>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-          {/* Pergunta 1 */}
           <fieldset className="space-y-3">
             <legend className="text-base md:text-lg font-bold text-black">{t.q1}</legend>
             <div className="flex flex-wrap gap-3">
-              {generos.map((genero) => {
-                const isSelected = generosSelecionados.includes(genero);
+              {t.generos.map((genero) => {
+                const isSelected = generosSelecionados.includes(genero.id);
                 return (
                   <button
-                    key={genero}
+                    key={genero.id}
                     type="button"
-                    onClick={() => handleGeneroClick(genero)}
+                    onClick={() => handleGeneroClick(genero.id)}
                     className={`font-bold px-5 py-2 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${isSelected ? 'bg-[#00C853] text-white' : 'bg-[#CCCCCC] text-[#111111]'}`}
                   >
-                    {genero}
+                    {genero.label}
                   </button>
                 );
               })}
             </div>
 
-            {/* 🚀 O INPUT DO OUTRO APARECE AQUI SE FOR SELECIONADO SEMÂNTICAMENTE */}
-            {generosSelecionados.includes('Outro...') && (
+            {generosSelecionados.includes('outro') && (
               <div className="pt-2 max-w-md flex flex-col gap-2">
                 <label htmlFor="custom-genre" className="sr-only">{t.placeholderOutro}</label>
                 <input
@@ -87,20 +145,19 @@ export default function PersonalizarUm({ idiomaAtivo, setIdiomaGlobal }) {
             )}
           </fieldset>
 
-          
           <fieldset className="space-y-3">
             <legend className="text-base md:text-lg font-bold text-black">{t.q2}</legend>
             <div className="flex flex-wrap gap-3">
-              {idiomas.map((idioma) => {
-                const isSelected = idiomaAtivo === idioma;
+              {t.idiomasOpcoes.map((opcao) => {
+                const isSelected = idiomaSeguro === opcao.valorGlobal;
                 return (
                   <button
-                    key={idioma}
+                    key={opcao.valorGlobal}
                     type="button"
-                    onClick={() => setIdiomaGlobal(idioma)} // Alteração global imediata!
+                    onClick={() => setIdiomaGlobal(opcao.valorGlobal)}
                     className={`font-bold px-5 py-2 rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all cursor-pointer ${isSelected ? 'bg-[#00C853] text-white' : 'bg-[#CCCCCC] text-[#111111]'}`}
                   >
-                    {idioma}
+                    {opcao.label}
                   </button>
                 );
               })}
@@ -117,4 +174,3 @@ export default function PersonalizarUm({ idiomaAtivo, setIdiomaGlobal }) {
     </main>
   );
 }
-

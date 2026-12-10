@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,6 +11,7 @@ const traducoesProgresso = {
 export default function Progresso({ idioma }) {
   const navigate = useNavigate();
   const t = traducoesProgresso[idioma || 'Português'];
+  const [ultimaPagina, setUltimaPagina] = useState('13');
 
   return (
     <main className="flex-1 w-full max-w-5xl mx-auto px-6 py-4 flex flex-col">
@@ -38,9 +40,18 @@ export default function Progresso({ idioma }) {
       </section>
 
       <section className="w-full text-center mt-12 mb-8">
-        <h2 className="font-iosevka text-3xl md:text-4xl font-bold text-black tracking-tight mb-4">{t.titulo2}</h2>
-        <form onSubmit={(e) => e.preventDefault()} className="w-full max-w-xl mx-auto flex flex-col gap-2">
-          <input type="text" id="pagina" defaultValue="13" className="w-full bg-white text-black font-iosevka text-2xl font-bold px-6 py-4 rounded-2xl border-2 border-gray-300 text-left outline-none focus:border-[#00B869] transition-colors" />
+        <form onSubmit={(e) => e.preventDefault()} className="w-full max-w-xl mx-auto flex flex-col gap-4">
+          <label htmlFor="pagina" className="font-iosevka text-3xl md:text-4xl font-bold text-black tracking-tight">
+            {t.titulo2}
+          </label>
+          <input 
+            type="number" 
+            id="pagina" 
+            min="0"
+            value={ultimaPagina}
+            onChange={(e) => setUltimaPagina(e.target.value)}
+            className="w-full bg-white text-black font-iosevka text-2xl font-bold px-6 py-4 rounded-2xl border-2 border-gray-300 text-left outline-none focus:border-[#00B869] transition-colors" 
+          />
         </form>
       </section>
     </main>

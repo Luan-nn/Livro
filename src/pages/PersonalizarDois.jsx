@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-// 🚀 Mapeamento de traduções completo para a tela 2
 const textosTelaDois = {
   'Português': {
     passo: 'Passo 2 de 2',
@@ -41,14 +40,14 @@ const textosTelaDois = {
     passo: 'Paso 2 de 2',
     titulo: 'Tus metas y Orígenes',
     sub: 'define tu objetivo para ayudar a mantener el enfoque',
-    q3: '3. ¿Dónde conhecido el sitio web?',
+    q3: '3. ¿Dónde conociste el sitio web?',
     placeholderSelect: 'Seleccione una opción...',
     opcoesSelect: [
       { val: 'redes-sociais', label: 'Redes Sociales (Instagram/TikTok...)' },
       { val: 'amigos', label: 'Indicación de amigos' },
       { val: 'google', label: 'Búsqueda de Google' }
     ],
-    q4: '4. ¿Cuál es tu frecuencia atual de lectura?',
+    q4: '4. ¿Cuál es tu frecuencia actual de lectura?',
     frequencias: ['Diariamente', 'Algunas Veces', 'Raramente'],
     btnVoltar: 'Volver',
     btnSalvar: 'Guardar y crear cuenta',
@@ -58,8 +57,6 @@ const textosTelaDois = {
 
 export default function PersonalizarDois({ idioma }) {
   const navigate = useNavigate();
-  
-  // Consome os textos dinamicamente baseado na prop global 'idioma'
   const t = textosTelaDois[idioma || 'Português'];
 
   const [origemSelecionada, setOrigemSelecionada] = useState('');
@@ -76,8 +73,6 @@ export default function PersonalizarDois({ idioma }) {
 
   return (
     <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 bg-[#F8F9FA]">
-      
-      {/* Barra de progresso traduzida */}
       <div className="w-full max-w-4xl flex justify-end items-center gap-2 mb-4 text-xs font-semibold text-gray-400">
         <span>{t.passo}</span>
         <div className="w-16 h-1.5 bg-gray-200 rounded-full overflow-hidden">
@@ -96,8 +91,6 @@ export default function PersonalizarDois({ idioma }) {
         </header>
 
         <form onSubmit={handleSubmit} className="space-y-8">
-          
-          {/* Pergunta 3 */}
           <div className="flex flex-col gap-3 text-left">
             <label htmlFor="origem" className="text-base md:text-lg font-bold text-black">
               {t.q3}
@@ -116,7 +109,6 @@ export default function PersonalizarDois({ idioma }) {
             </select>
           </div>
 
-          {/* Pergunta 4 */}
           <fieldset className="space-y-3">
             <legend className="text-base md:text-lg font-bold text-black text-left">
               {t.q4}
@@ -140,7 +132,6 @@ export default function PersonalizarDois({ idioma }) {
             </div>
           </fieldset>
 
-          {/* Botões de Ação Inferiores Traduzidos */}
           <div className="flex justify-between items-center pt-4 gap-4">
             <button 
               type="button" 
@@ -157,7 +148,6 @@ export default function PersonalizarDois({ idioma }) {
               {t.btnSalvar}
             </button>
           </div>
-
         </form>
       </article>
     </main>

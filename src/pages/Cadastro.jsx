@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const traducoesCadastro = {
   'Português': { titulo: 'Crie sua Conta', sub: 'Salve seu progresso e sincronize sua estante', campo1: 'Nome completo:', p1: 'Digite seu nome completo', campo2: 'Email:', p2: 'seu@email.com', campo3: 'Senha:', p3: 'Crie uma senha segura', btn: 'Concluir', link: 'Já tem uma conta? ', entrar: 'Entrar' },
@@ -7,7 +7,13 @@ const traducoesCadastro = {
 };
 
 export default function Cadastro({ idioma }) {
+  const navigate = useNavigate();
   const t = traducoesCadastro[idioma || 'Português'];
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    navigate('/progresso');
+  };
 
   return (
     <main className="flex-1 flex flex-col items-center justify-center px-4 py-8 bg-[#F8F9FA]">
@@ -17,7 +23,7 @@ export default function Cadastro({ idioma }) {
           <p className="text-gray-400 text-base md:text-lg font-medium mt-2">{t.sub}</p>
         </header>
 
-        <form onSubmit={(e) => e.preventDefault()} className="w-full max-w-md space-y-6">
+        <form onSubmit={handleSubmit} className="w-full max-w-md space-y-6">
           <div className="flex flex-col gap-2">
             <label htmlFor="nome" className="text-lg font-bold text-black text-left">{t.campo1}</label>
             <input type="text" id="nome" required placeholder={t.p1} className="w-full bg-[#F1F3F5] text-black px-5 py-3 rounded-full border border-transparent focus:border-[#00B869] focus:bg-white outline-none transition-all font-medium" />
