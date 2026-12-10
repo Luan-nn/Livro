@@ -1,5 +1,9 @@
 import { useState, useRef } from 'react';
 import { Camera } from 'lucide-react';
+import avatarAnna from '../assets/image_qoeXW6.png';
+import avatarCachorro from '../assets/image_Poh5_v.png';
+import capaRazaoDoAmor from '../assets/image_Lj667e.png';
+import capaPrincipeCruel from '../assets/image_HmQzbZ.png';
 
 const traducoesConfig = {
   'Português': {
@@ -58,22 +62,21 @@ export default function Configuracoes({ idioma }) {
   const [email, setEmail] = useState('');
   const [metaLivros, setMetaLivros] = useState('');
 
-  // Substitua os caminhos abaixo pelos seus arquivos locais na pasta src/assets/
   const avataresSeguindo = [
-    { id: 1, nome: 'Anna', foto: 'https://unsplash.com' },
-    { id: 2, nome: 'Amigo', foto: 'https://unsplash.com' }
+    { id: 1, nome: 'Anna', foto: avatarAnna },
+    { id: 2, nome: 'Amigo', foto: avatarCachorro }
   ];
 
   const livrosTop = [
     {
       id: 1,
       titulo: 'A Razão do Amor - Ali Hazelwood',
-      capa: 'https://media-amazon.com'
+      capa: capaRazaoDoAmor
     },
     {
       id: 2,
       titulo: 'O Príncipe Cruel - Holly Black',
-      capa: 'https://media-amazon.com'
+      capa: capaPrincipeCruel
     }
   ];
 
