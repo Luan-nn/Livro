@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Heart, FileText } from 'lucide-react';
-import fotoFrancisco from '../assets/image_2OpTn6.png';
-import capaPadreAmaro from '../assets/image_HAwQ0c.png';
-import fotoLianna from '../assets/image_n78bX4.png';
-import capaCallMe from '../assets/image_X_b2do.png';
+
+const imagensAssets = import.meta.glob('../assets/*', { eager: true, import: 'default' });
+
+function pegarImagem(prefixo) {
+  const chave = Object.keys(imagensAssets).find((caminho) => caminho.includes(prefixo));
+  return chave ? imagensAssets[chave] : '';
+}
 
 const traducoesComunidade = {
   'Português': {
@@ -33,9 +36,9 @@ export default function Comunidade({ idioma }) {
     {
       id: 1,
       autor: 'Francisco Júnior',
-      foto: fotoFrancisco,
+      foto: pegarImagem('image_2OpTn6'),
       acao: 'concluiu a leitura de "O Crime do Padre Amaro"',
-      capa: capaPadreAmaro,
+      capa: pegarImagem('image_HAwQ0c'),
       resenha: 'O Crime do Padre Amaro é um clássico do Realismo que não envelhece. Eça de Queirós entrega uma crítica feroz e cirúrgica à sociedade e à Igreja do século XIX. Através da história do Padre Amaro e de Amélia, o livro escancara a falsa moralidade, a covardia e o peso das aparências em uma cidade pequena. Narrativa envolvente, personagens falhos e uma leitura que provoca indignação do início ao fim. Indispensável!',
       curtidas: 23,
       curtido: false
@@ -43,9 +46,9 @@ export default function Comunidade({ idioma }) {
     {
       id: 2,
       autor: 'Lianna Rodrigues',
-      foto: fotoLianna,
+      foto: pegarImagem('image_n78bX4'),
       acao: 'concluiu a leitura de "Call Me by Your Name"',
-      capa: capaCallMe,
+      capa: pegarImagem('image_X_b2do'),
       resenha: 'Call Me by Your Name é puro sentimento. André Aciman traduz com perfeição aquele caos de ter 17 anos: o desejo sufocante, a obsessão, o medo da rejeição e a confusão de se apaixonar por alguém que parece inalcançável. Tudo isso com o cenário impecável do verão italiano nos anos 80 - sol, piano, livros e uma tensão absurda. O monólogo do pai no final te destrói por completo. Uma obra-prima melancólica que dói de tão linda. Li de uma vez e chorei horrores.',
       curtidas: 62,
       curtido: false

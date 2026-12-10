@@ -1,9 +1,12 @@
 import { useState, useRef } from 'react';
 import { Camera } from 'lucide-react';
-import avatarAnna from '../assets/image_qoeXW6.png';
-import avatarCachorro from '../assets/image_Poh5_v.png';
-import capaRazaoDoAmor from '../assets/image_Lj667e.png';
-import capaPrincipeCruel from '../assets/image_HmQzbZ.png';
+
+const imagensAssets = import.meta.glob('../assets/*', { eager: true, import: 'default' });
+
+function pegarImagem(prefixo) {
+  const chave = Object.keys(imagensAssets).find((caminho) => caminho.includes(prefixo));
+  return chave ? imagensAssets[chave] : '';
+}
 
 const traducoesConfig = {
   'Português': {
@@ -63,20 +66,20 @@ export default function Configuracoes({ idioma }) {
   const [metaLivros, setMetaLivros] = useState('');
 
   const avataresSeguindo = [
-    { id: 1, nome: 'Anna', foto: avatarAnna },
-    { id: 2, nome: 'Amigo', foto: avatarCachorro }
+    { id: 1, nome: 'Anna', foto: pegarImagem('image_qoeXW6') },
+    { id: 2, nome: 'Amigo', foto: pegarImagem('image_Poh5_v') }
   ];
 
   const livrosTop = [
     {
       id: 1,
       titulo: 'A Razão do Amor - Ali Hazelwood',
-      capa: capaRazaoDoAmor
+      capa: pegarImagem('image_Lj667e')
     },
     {
       id: 2,
       titulo: 'O Príncipe Cruel - Holly Black',
-      capa: capaPrincipeCruel
+      capa: pegarImagem('image_HmQzbZ')
     }
   ];
 
@@ -99,22 +102,18 @@ export default function Configuracoes({ idioma }) {
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        {/* Coluna Esquerda: Card Principal de Formulário */}
-        <section 
+        <section
           aria-label={t.titulo}
           className="lg:col-span-7 bg-white border border-gray-200 rounded-3xl p-6 md:p-10 shadow-sm"
         >
           <form onSubmit={handleSubmit} className="space-y-6">
-            
-            {/* Área da Foto de Perfil */}
             <div className="flex flex-col sm:flex-row items-center gap-6 mb-4">
               <div className="w-36 h-36 rounded-full bg-gray-200 border border-gray-300 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {fotoPreview ? (
-                  <img 
-                    src={fotoPreview} 
-                    alt="Pré-visualização do perfil" 
-                    className="w-full h-full object-cover" 
+                  <img
+                    src={fotoPreview}
+                    alt="Pré-visualização do perfil"
+                    className="w-full h-full object-cover"
                   />
                 ) : (
                   <Camera size={44} className="text-gray-400" strokeWidth={1.5} />
@@ -139,7 +138,6 @@ export default function Configuracoes({ idioma }) {
               </div>
             </div>
 
-            {/* Campo 1: Nome de exibição */}
             <div className="flex flex-col gap-2 text-left">
               <label htmlFor="nome-exibicao" className="font-iosevka text-lg font-bold text-black">
                 {t.campo1}
@@ -154,7 +152,6 @@ export default function Configuracoes({ idioma }) {
               />
             </div>
 
-            {/* Campo 2: E-mail */}
             <div className="flex flex-col gap-2 text-left">
               <label htmlFor="email-perfil" className="font-iosevka text-lg font-bold text-black">
                 {t.campo2}
@@ -169,7 +166,6 @@ export default function Configuracoes({ idioma }) {
               />
             </div>
 
-            {/* Campo 3: Meta atual de livros */}
             <div className="flex flex-col gap-2 text-left">
               <label htmlFor="meta-livros" className="font-iosevka text-lg font-bold text-black">
                 {t.campo3}
@@ -184,7 +180,6 @@ export default function Configuracoes({ idioma }) {
               />
             </div>
 
-            {/* Botão Salvar */}
             <div className="pt-2 flex justify-end">
               <button
                 type="submit"
@@ -196,15 +191,12 @@ export default function Configuracoes({ idioma }) {
           </form>
         </section>
 
-        {/* Coluna Direita: Cards de Seguindo e Tops da Semana */}
         <aside className="lg:col-span-5 flex flex-col gap-6">
-          
-          {/* Card 1: Seguindo */}
           <article className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm relative text-center">
             <span className="absolute top-4 right-6 text-gray-300 font-bold tracking-widest select-none">
               •••
             </span>
-            
+
             <h2 className="font-iosevka text-2xl font-bold text-[#1A2E5A] mb-5">
               {t.seguindo}
             </h2>
@@ -225,7 +217,6 @@ export default function Configuracoes({ idioma }) {
             </p>
           </article>
 
-          {/* Card 2: Tops da Semana */}
           <article className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm relative text-center">
             <span className="absolute top-4 right-6 text-gray-300 font-bold tracking-widest select-none">
               •••
@@ -246,7 +237,6 @@ export default function Configuracoes({ idioma }) {
               ))}
             </div>
           </article>
-
         </aside>
       </div>
     </main>
